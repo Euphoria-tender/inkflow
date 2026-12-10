@@ -1,0 +1,85 @@
+# 平台规格模板
+# 新增平台无需改代码，只需在此追加配置
+
+douyin:
+  video:
+    resolution: [1080, 1920]
+    ratio: "9:16"
+    fps: 30
+    max_duration: 180
+  subtitle:
+    position: bottom
+    safe_bottom: 320
+    font_size: 42
+    stroke: 2
+  cover:
+    ratio: "3:4"
+    title_max_chars: 12
+  meta:
+    title_max_chars: 30
+    tag_count: [3, 5]
+  declaration: "本内容由 AI 辅助生成"
+
+bilibili:
+  video:
+    resolution: [1920, 1080]
+    ratio: "16:9"
+    fps: 30
+    max_duration: 600
+  subtitle:
+    position: bottom
+    safe_bottom: 120
+    font_size: 36
+  cover:
+    ratio: "16:10"
+    title_max_chars: 20
+  meta:
+    title_max_chars: 80
+    tag_count: [3, 8]
+  declaration: "本视频含 AI 生成内容"
+
+xiaohongshu:
+  video:
+    resolution: [1080, 1440]
+    ratio: "3:4"
+    fps: 30
+    max_duration: 300
+  subtitle:
+    position: bottom
+    safe_bottom: 260
+    font_size: 40
+  cover:
+    ratio: "3:4"
+    title_max_chars: 20
+  meta:
+    title_max_chars: 20
+    tag_count: [5, 10]
+  declaration: "AI 创作"
+
+wechat_channels:
+  video:
+    resolution: [1080, 1920]
+    ratio: "9:16"
+    fps: 30
+    max_duration: 180
+  subtitle:
+    position: bottom
+    safe_bottom: 300
+    font_size: 42
+  cover:
+    ratio: "9:16"
+    title_max_chars: 16
+  meta:
+    title_max_chars: 16
+    tag_count: [2, 4]
+  declaration: "本内容由 AI 辅助生成"
+
+# 母版规格：所有成片先出母版，再向下裁切，避免拉伸变形
+master:
+  video:
+    resolution: [3840, 2160]
+    ratio: "16:9"
+    fps: 30
+  safe_area:
+    horizontal: 0.10   # 左右各留 10%，保证 9:16 裁切不切字
+    vertical: 0.08

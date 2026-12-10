@@ -1,0 +1,37 @@
+{
+  "_comment": "角色卡示例 · 《灵画师》云墨。字段说明见 docs/TECH_SPEC.md §4",
+  "id": "lh_yunmo",
+  "ip": "灵画师",
+  "name": "云墨",
+  "version": 1,
+  "style": {
+    "anchor": ["国风水墨", "宣纸肌理", "大面积留白", "淡青灰主调"],
+    "negative": ["3D渲染", "塑料感", "高饱和", "油光", "现代服装", "西方奇幻"],
+    "medium": "工笔淡彩"
+  },
+  "identity": {
+    "gender": "female",
+    "age_look": "18-22",
+    "height_ratio": 7.2,
+    "face": "鹅蛋脸，下颏线柔和，眉形细长",
+    "eyes": "内双，眼尾微垂",
+    "mark": "左眼角一点朱砂",
+    "hair": "墨黑长直，半束，玉簪"
+  },
+  "palette": ["#E8E3D9", "#7A8B8F", "#A63B2E", "#2B2B2B", "#C9BFAE"],
+  "outfit": {
+    "base": "交领右衽长衫，素白",
+    "layer": "半透明外披，淡青",
+    "accent": "腰间墨玉坠",
+    "forbidden": ["金属盔甲", "亮片", "蕾丝"]
+  },
+  "refs": {
+    "front": "assets/examples/yunmo/front.png",
+    "side": "assets/examples/yunmo/side.png",
+    "back": "assets/examples/yunmo/back.png",
+    "expr": ["calm.png", "smile.png", "grief.png"]
+  },
+  "seed": 20261201,
+  "lora": null,
+  "notes": "情绪克制，动作幅度小，站位偏画面黄金分割点"
+}

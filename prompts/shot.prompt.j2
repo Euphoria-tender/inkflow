@@ -1,0 +1,16 @@
+{#- 镜头 Prompt 渲染模板
+    输入：character（角色卡）、shot（镜头参数）、scene（场景）
+    原则：字段顺序固定，便于 diff 与回归对比
+-#}
+{%- set c = character -%}
+{{ c.style.medium }}，{{ c.style.anchor | join('，') }}，
+{{ c.identity.gender }}，{{ c.identity.age_look }} 岁外观，{{ c.identity.height_ratio }} 头身比，
+{{ c.identity.face }}，{{ c.identity.eyes }}，{{ c.identity.hair }}，{{ c.identity.mark }}，
+{{ c.outfit.base }}，{{ c.outfit.layer }}，{{ c.outfit.accent }}，
+{{ shot.size }}，{{ shot.camera }}，{{ shot.action }}，{{ shot.mood }}，
+场景：{{ scene.desc }}，
+光照：{{ shot.light }}，
+构图：主体位于画面黄金分割点，{{ shot.composition | default('留白充裕') }}
+
+Negative prompt:
+{{ c.style.negative | join(', ') }}, {{ c.outfit.forbidden | join(', ') }}, {{ shot.extra_negative | default('') }}
