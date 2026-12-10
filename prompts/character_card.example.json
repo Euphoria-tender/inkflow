@@ -1,8 +1,8 @@
 {
-  "_comment": "角色卡示例 · 《灵画师》云墨。字段说明见 docs/TECH_SPEC.md §4",
-  "id": "lh_yunmo",
-  "ip": "灵画师",
-  "name": "云墨",
+  "_comment": "角色卡示例 · 通用虚构角色。字段说明见 docs/TECH_SPEC.md §4",
+  "id": "char_example_01",
+  "ip": "example-ip",
+  "name": "example-character",
   "version": 1,
   "style": {
     "anchor": ["国风水墨", "宣纸肌理", "大面积留白", "淡青灰主调"],
@@ -13,7 +13,7 @@
     "gender": "female",
     "age_look": "18-22",
     "height_ratio": 7.2,
-    "face": "鹅蛋脸，下颏线柔和，眉形细长",
+    "face": "鹅蛋脸，下颚线柔和，眉形细长",
     "eyes": "内双，眼尾微垂",
     "mark": "左眼角一点朱砂",
     "hair": "墨黑长直，半束，玉簪"
@@ -26,9 +26,9 @@
     "forbidden": ["金属盔甲", "亮片", "蕾丝"]
   },
   "refs": {
-    "front": "assets/examples/yunmo/front.png",
-    "side": "assets/examples/yunmo/side.png",
-    "back": "assets/examples/yunmo/back.png",
+    "front": "assets/examples/char_01/front.png",
+    "side": "assets/examples/char_01/side.png",
+    "back": "assets/examples/char_01/back.png",
     "expr": ["calm.png", "smile.png", "grief.png"]
   },
   "seed": 20261201,

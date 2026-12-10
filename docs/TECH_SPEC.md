@@ -131,9 +131,9 @@ CREATE TABLE publish (
 
 ```json
 {
-  "id": "lh_yunmo",
-  "ip": "灵画师",
-  "name": "云墨",
+  "id": "char_example_01",
+  "ip": "example-ip",
+  "name": "example-character",
   "style": {
     "anchor": ["国风水墨", "宣纸肌理", "大面积留白", "淡青灰主调"],
     "negative": ["3D渲染", "塑料感", "高饱和", "油光", "现代服装", "西方奇幻"],
@@ -143,7 +143,7 @@ CREATE TABLE publish (
     "gender": "female",
     "age_look": "18-22",
     "height_ratio": 7.2,
-    "face": "鹅蛋脸，下颏线柔和，眉形细长",
+    "face": "鹅蛋脸，下颚线柔和，眉形细长",
     "eyes": "内双，眼尾微垂",
     "mark": "左眼角一点朱砂",
     "hair": "墨黑长直，半束，玉簪"
@@ -156,9 +156,9 @@ CREATE TABLE publish (
     "forbidden": ["金属盔甲", "亮片", "蕾丝"]
   },
   "refs": {
-    "front": "assets/linghuashi/yunmo/front.png",
-    "side": "assets/linghuashi/yunmo/side.png",
-    "back": "assets/linghuashi/yunmo/back.png",
+    "front": "assets/examples/char_01/front.png",
+    "side": "assets/examples/char_01/side.png",
+    "back": "assets/examples/char_01/back.png",
     "expr": ["calm.png", "smile.png", "grief.png"]
   },
   "seed": 20261201,
@@ -193,7 +193,7 @@ Negative: {{ style.negative | join(', ') }}, {{ outfit.forbidden | join(', ') }}
   "size": "中景",
   "camera": "固定机位，轻微呼吸感",
   "duration": 3.5,
-  "characters": ["lh_yunmo"],
+  "characters": ["char_example_01"],
   "action": "抬手拂过案上宣纸，纸角微卷",
   "mood": "克制，若有所思",
   "dialogue": null,
@@ -205,7 +205,7 @@ Negative: {{ style.negative | join(', ') }}, {{ outfit.forbidden | join(', ') }}
 
 **编译流程**：故事文本 → 场次切分（LLM，JSON mode）→ 镜头切分（LLM，受 `duration` 总和与节奏曲线约束）→ 参数补全（缺省景别按情绪强度推断）→ Schema 校验 → 生成 DAG。
 
-**节奏约束**：编译时校验总时长与目标时长偏差 ≤ 10%，否则要求重新切分。这一条能显著减少"成片节奏拖拖"的问题。
+**节奏约束**：编译时校验总时长与目标时长偏差 ≤ 10%，否则要求重新切分。这一条能显著减少"成片节奏拖沓"的问题。
 
 ## 6. 流水线状态机
 
