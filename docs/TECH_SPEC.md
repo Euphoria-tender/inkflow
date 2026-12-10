@@ -23,22 +23,16 @@
 
 ## 2. 分层架构
 
-```
-┌─────────────────────────────────────┐
-│  Presentation   审核台 / 资产库 / 看板  (React + TS)  │
-├─────────────────────────────────────┤
-│  API            REST + SSE            (FastAPI)      │
-├─────────────────────────────────────┤
-│  Orchestration  分镜编译器 / 任务 DAG / 成本路由       │
-│                 (Celery + Redis)                     │
-├─────────────────────────────────────┤
-│  Generation     文本 / 图像 / 视频 / 语音 / 音乐       │
-│                 (方舟 API + ComfyUI Adapter)         │
-├─────────────────────────────────────┤
-│  Quality        一致性守门员 (InsightFace/CLIP/色彩)   │
-├─────────────────────────────────────┤
-│  Storage        PostgreSQL (结构化) + MinIO (对象)    │
-└─────────────────────────────────────┘
+```mermaid
+flowchart TB
+    P["<b>Presentation</b><br/>审核台 · 资产库 · 看板<br/>React + TypeScript"]
+    A["<b>API</b><br/>REST + SSE<br/>FastAPI"]
+    O["<b>Orchestration</b><br/>分镜编译器 · 任务 DAG · 成本路由<br/>Celery + Redis"]
+    G["<b>Generation</b><br/>文本 · 图像 · 视频 · 语音 · 音乐<br/>方舟 API + ComfyUI Adapter"]
+    Q["<b>Quality</b><br/>一致性守门员<br/>InsightFace · CLIP · 色彩量化"]
+    S["<b>Storage</b><br/>PostgreSQL（结构化）+ MinIO（对象）"]
+
+    P --> A --> O --> G --> Q --> S
 ```
 
 **关键取舍**：编排层与生成层通过 Adapter 解耦，模型可替换。今天用 Seedream，明天换别的模型，资产层与质检层不动。这是长期可维护的前提。
@@ -211,7 +205,7 @@ Negative: {{ style.negative | join(', ') }}, {{ outfit.forbidden | join(', ') }}
 
 **编译流程**：故事文本 → 场次切分（LLM，JSON mode）→ 镜头切分（LLM，受 `duration` 总和与节奏曲线约束）→ 参数补全（缺省景别按情绪强度推断）→ Schema 校验 → 生成 DAG。
 
-**节奏约束**：编译时校验总时长与目标时长偏差 ≤ 10%，否则要求重新切分。这一条能显著减少"成片节奏拖沓"的问题。
+**节奏约束**：编译时校验总时长与目标时长偏差 ≤ 10%，否则要求重新切分。这一条能显著减少"成片节奏拖拖"的问题。
 
 ## 6. 流水线状态机
 
