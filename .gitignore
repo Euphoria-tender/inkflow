@@ -1,0 +1,47 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node ----
+node_modules/
+dist/
+.vite/
+*.log
+
+# ---- 环境与密钥 ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- 数据与生成物 ----
+/data/
+/uploads/
+/output/
+*.db
+*.sqlite3
+
+# ---- 大模型资产（体积大，走 LFS 或对象存储）----
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.onnx
+
+# ---- 素材：仅保留可公开示例，其余不入库 ----
+assets/**
+!assets/examples/
+!assets/examples/**
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
